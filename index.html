@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+background:url('cover.jpg') center center/cover no-repeat fixed;
+min-height:100vh;
+color:white;
+overflow-x:hidden;
+}
+
+.page{
+display:none;
+padding:30px;
+text-align:center;
+}
+
+.active{
+display:block;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.35);
+z-index:-1;
+}
+
+h1{
+margin-top:20px;
+font-size:3rem;
+text-shadow:0 0 20px white;
+}
+
+.btn{
+padding:15px 30px;
+margin:10px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.album{
+position:relative;
+width:320px;
+height:260px;
+margin:40px auto;
+}
+
+.album img{
+position:absolute;
+width:220px;
+height:220px;
+object-fit:cover;
+border:8px solid white;
+border-radius:12px;
+box-shadow:0 8px 20px rgba(0,0,0,.5);
+}
+
+.album img:nth-child(1){
+left:30px;
+transform:rotate(-12deg);
+}
+
+.album img:nth-child(2){
+left:70px;
+top:15px;
+transform:rotate(8deg);
+}
+
+.album img:nth-child(3){
+left:50px;
+top:35px;
+transform:rotate(-5deg);
+}
+
+/* Heart Page */
+
+#heartPhoto{
+width:350px;
+max-width:90%;
+border-radius:20px;
+border:5px solid white;
+box-shadow:0 0 25px rgba(255,255,255,.5);
+opacity:1;
+transition:1.5s;
+}
+
+/* Video Page */
+
+.videoBtn{
+background:white;
+color:black;
+padding:15px;
+margin:10px auto;
+width:250px;
+border-radius:15px;
+cursor:pointer;
+font-weight:bold;
+}
+
+video{
+margin-top:20px;
+width:90%;
+max-width:800px;
+border-radius:20px;
+}
+
+/* Floating Hearts */
+
+.heart{
+position:fixed;
+bottom:-50px;
+font-size:25px;
+animation:float 8s linear forwards;
+pointer-events:none;
+}
+
+@keyframes float{
+from{
+transform:translateY(0);
+opacity:1;
+}
+to{
+transform:translateY(-120vh);
+opacity:0;
+}
+}
+
+</style>
+</head>
+<body>
+
+<div class="overlay"></div>
+
+<!-- HOME PAGE -->
+<div id="home" class="page active">
+
+<h1>❤️ For My Love ❤️</h1>
+
+<div class="album">
+<img src="pic1.jpg">
+<img src="pic2.jpg">
+<img src="pic3.jpg">
+</div>
+
+<button class="btn" onclick="openHeart()">
+💖 My Heart
+</button>
+
+<button class="btn" onclick="openVideos()">
+🎥 For You
+</button>
+
+</div>
+
+<!-- HEART PAGE -->
+<div id="heartPage" class="page">
+
+<h1>My Heart ❤️</h1>
+
+<br>
+
+<img id="heartPhoto" src="pic1.jpg">
+
+<br><br>
+
+<button class="btn" onclick="goHome()">
+⬅ Back
+</button>
+
+</div>
+
+<!-- VIDEO PAGE -->
+<div id="videoPage" class="page">
+
+<h1>Videos For You 🎬</h1>
+
+<div class="videoBtn" onclick="playVideo('video1.mp4')">
+Video 1 ❤️
+</div>
+
+<div class="videoBtn" onclick="playVideo('video2.mp4')">
+Video 2 ❤️
+</div>
+
+<div class="videoBtn" onclick="playVideo('video3.mp4')">
+Video 3 ❤️
+</div>
+
+<div class="videoBtn" onclick="playVideo('video4.mp4')">
+Video 4 ❤️
+</div>
+
+<div class="videoBtn" onclick="playVideo('video5.mp4')">
+Video 5 ❤️
+</div>
+
+<video id="player" controls></video>
+
+<br><br>
+
+<button class="btn" onclick="goHome()">
+⬅ Back
+</button>
+
+</div>
+
+<script>
+
+const photos=[
+"pic1.jpg",
+"pic2.jpg",
+"pic3.jpg",
+"pic4.jpg",
+"pic5.jpg"
+];
+
+let slideInterval;
+
+function hideAll(){
+document.querySelectorAll('.page')
+.forEach(page=>page.classList.remove('active'));
+}
+
+function goHome(){
+hideAll();
+document.getElementById('home').classList.add('active');
+
+clearInterval(slideInterval);
+}
+
+function openHeart(){
+
+hideAll();
+
+document.getElementById('heartPage')
+.classList.add('active');
+
+let index=0;
+
+const photo=document.getElementById('heartPhoto');
+
+photo.src=photos[0];
+
+slideInterval=setInterval(()=>{
+
+photo.style.opacity=0;
+
+setTimeout(()=>{
+
+index=(index+1)%photos.length;
+
+photo.src=photos[index];
+
+photo.style.opacity=1;
+
+},800);
+
+},3500);
+
+createHearts();
+
+}
+
+function openVideos(){
+
+hideAll();
+
+document.getElementById('videoPage')
+.classList.add('active');
+
+}
+
+function playVideo(file){
+
+const player=document.getElementById('player');
+
+player.src=file;
+
+player.load();
+
+player.play();
+
+}
+
+function createHearts(){
+
+for(let i=0;i<25;i++){
+
+let heart=document.createElement('div');
+
+heart.className='heart';
+
+heart.innerHTML='❤️';
+
+heart.style.left=Math.random()*100+'vw';
+
+heart.style.animationDelay=Math.random()*4+'s';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
